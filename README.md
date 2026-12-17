@@ -1,5 +1,7 @@
 # YONJIZ · ينجز
 
+[![tests](https://github.com/husseinAlomar2024/Yonjiz/actions/workflows/tests.yml/badge.svg)](https://github.com/husseinAlomar2024/Yonjiz/actions/workflows/tests.yml)
+
 A bilingual (English / Arabic) task management app built on a FastAPI REST API, with a live clock, a deadline calendar, optional task deadlines, and a three-seat administrator console with one protected main admin. It ships as a web app, an offline Windows desktop app and an Android app.
 
 **Tech stack:** Python, FastAPI, SQLAlchemy, Pydantic, Jinja2, SQLite (PostgreSQL supported), JWT cookie authentication, Qt (desktop), PyInstaller, pytest.
@@ -116,6 +118,8 @@ for browser use and for reference; it needs a local FastAPI process.
 Requires Python 3.11+ (verified on 3.13 and 3.14).
 
 ```powershell
+git clone https://github.com/husseinAlomar2024/Yonjiz.git
+cd Yonjiz
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
@@ -183,7 +187,7 @@ That means:
 
 ### The protected main admin
 
-Seat 1 is reserved for the single main admin (`is_primary_admin = 1`). This account is created through `manage.py create-main-admin` or the permanent bootstrap account.
+Seat 1 is reserved for the single main admin (`is_primary_admin = 1`). This account is created through `manage.py create-main-admin`.
 
 - No other admin can demote, deactivate or delete it.
 - The main admin can promote regular users to admin and demote other admins.
@@ -289,9 +293,9 @@ tests/                   pytest suite
 - Security headers include a strict same-origin CSP, `X-Frame-Options: DENY`, `nosniff`, a referrer policy and a restrictive permissions policy.
 - Developer key attempts are rate-limited in-process. For a multi-worker deployment, move the limiter to Redis or put the gate behind your auth proxy.
 
-## Migrating from the original app
+## Migrating from the first version
 
-The attached project used PostgreSQL with a `users`/`todos` schema that did not match its models. To move that data:
+The first version of this app used PostgreSQL with an older `users`/`todos` schema. To move that data:
 
 1. Back up the database.
 2. Read [docs/migrate_existing_postgres.sql](docs/migrate_existing_postgres.sql).

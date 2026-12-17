@@ -45,7 +45,6 @@ Requirements:
 - Gradle 8.3 (the local Gradle wrapper cache is used by the build script)
 
 ```powershell
-cd "C:\Users\husse\Desktop\todo_app"
 .\mobile\build_android.ps1
 ```
 
@@ -55,7 +54,7 @@ The script builds a debug APK at:
 mobile\app\build\outputs\apk\debug\app-debug.apk
 ```
 
-and copies it to `C:\Users\husse\Desktop\YONJIZ.apk`.
+and copies it to `YONJIZ.apk` on your Desktop.
 
 ## Security / permissions
 
